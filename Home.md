@@ -33,11 +33,12 @@ During the initial planning phase there were many design aspects taken into cons
 
 Our code is commented with specifics on how each method works, but this section should help explain how all of this comes together into our finished product. We will briefly explain how each of our segments works and what it does for our drone. 
 
-#### Motors and Orientation
+#### Motors, ESCs, and Orientation
+The sensor used for detecting the orientation of the drone was the MPU 6050 6 axis gyroscope and accelerometer. Using the gyroscope to measure the rate at which the drone was turning and the accelerometer to adjust for the drifting of the gyroscope an accurate measurement of the angles the drone is oriented can be obtained. There are 4 YKS MX2212 920KV Brushless Motors mounted on the arms each with a Hobbywing Pentium 30A ESC. A PID controller takes the input gained from the MPU 6050 and adjusts the motors to spin in a way that will self level itself. The flight controller will send a value from 1000 - 2000 to the ESCs, telling them often the motors need to pulse to set their speeds. 
 
-#### Transmitter and Reciever
+#### Transmitter, Receiver, and Interrupts
 
-The drone in its current state is controlled by a transmitter. This means that a user controls the flight path of the drone, and whenever the drone’s magnetometer is triggered it saves that location and sends it to a BLE connected device. The first stage of this setup is the accelerometer and gyroscope that stabilize the drone. How this works is: (Loy)
+The drone in its current state is controlled by a transmitter. This means that a user controls the flight path of the drone, and whenever the drone’s magnetometer is triggered it saves that location and sends it to a BLE connected device. The receiver tells the flight controller what to do using interrupts, which made this challenging because the YMFC-AL code was made for the Arduino Uno board, which maps it's on board interrupts to different pins than the Mega. In order to modify the code to work with the Mega, the code was changed so that where it was originally using port B 0, 1, 2, 3, and 4, where there are internal interrupts on the Uno but not the Mega, needed to be changed to port K 0, 1, 2, 3. The ESC signal pins also had to be changed from port D 4, 5, 6, and 7 to port B 4, 5, 6, and 7. Below are the pinout maps to show the differences between the boards.
 
 ![Arduino Uno V3 Pinout](https://github.com/LoyMcGuire/Demining-Drone/blob/master/unov3pdf.jpg)
 
@@ -55,7 +56,7 @@ The drone in its current state is controlled by a transmitter. This means that a
 The next step in the setup is the magnetometer. This is a sensor which detects the magnetic fields surrounding it, and after calibrating to the earth’s natural magnetic field this sensor can detect a magnetic abnormality, which in our case would be detecting a mine. The way the chip and code for this sensors works is: (Andrew) This sensor also holds the key to our interrupt. Our code has an interrupt which says if a magnet is detected, log the current GPS position and send it over Bluetooth. 
 
 #### GPS Sensor
-The GPS sensor we use is continuously collecting data. Every 2 seconds the chip collects a new packet of data from as many satellites as it can to gather as much positional information as it can to triangulate its position, and from this data it constantly updates a latitude and longitude variable after tests have been done to conclude that that new position is in fact valid. Once the magnometer triggers the interrupt, the GPS sends the latest valid Latitude and Longitude position to the ICU for Bluetooth transmission. The video attached below demonstrates its functionality. 
+The GPS sensor we use is continuously collecting data. Every 2 seconds the chip collects a new packet of data from as many satellites as it can to gather as much positional information as it can to triangulate its position, and from this data it constantly updates a latitude and longitude variable after tests have been done to conclude that that new position is in fact valid. Once the magnetometer triggers the interrupt, the GPS sends the latest valid Latitude and Longitude position to the ICU for Bluetooth transmission. The video attached below demonstrates its functionality. 
 
 #### Video of GPS & Magnetometer
 
@@ -63,10 +64,7 @@ The GPS sensor we use is continuously collecting data. Every 2 seconds the chip 
 
 
 #### Bluetooth
-The last phase in our setup is the Blueototh. What this is doing is it takes in the Bluetooth coordinate given from the GPS, containing what should be the coordinates of a detected mine, and sending those coordinates to a Uart capable device using Bluetooth. (Jake)
-
-## Video of Bluetooth Test
-
+The last phase in our setup is the Bluetooth. What this is doing is it takes in the Bluetooth coordinate given from the GPS, containing what should be the coordinates of a detected mine, and sending those coordinates to a Uart capable device using Bluetooth.
 
 
 
