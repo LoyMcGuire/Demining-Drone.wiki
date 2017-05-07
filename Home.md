@@ -72,6 +72,7 @@ The next step in the setup is the magnetometer. This is a sensor which detects t
 
 The GPS sensor we use is continuously collecting data. Every 2 seconds the chip collects a new packet of data from as many satellites as it can to gather as much positional information as it can to triangulate its position, and from this data it constantly updates a latitude and longitude variable after tests have been done to conclude that that new position is in fact valid. Once the magnometer triggers the interrupt, the GPS sends the latest valid Latitude and Longitude position to the ICU for Bluetooth transmission. The video attached below demonstrates its functionality. 
 
+
 The last phase in our setup is the Blueototh. What this is doing is it takes in the Bluetooth coordinate given from the GPS, containing what should be the coordinates of a detected mine, and sending those coordinates to a Uart capable device using Bluetooth. (Jake)
 (Demo Link)
 
