@@ -27,7 +27,8 @@ Timeline:
 
 
 
-How it Works:
+## How it Works
+#### Controls, Motors, and Orientation
 	Our code is commented with specifics on how each method works, but this section should help explain how all of this comes together into our finished product. We will briefly explain how each of our segments works and what it does for our drone. 
 ## Video of Motor Control Test
 
@@ -35,12 +36,10 @@ How it Works:
 
 The drone in its current state is controlled by a transmitter. This means that a user controls the flight path of the drone, and whenever the drone’s magnetometer is triggered it saves that location and sends it to a BLE connected device. The first stage of this setup is the accelerometer and gyroscope that stabilize the drone. How this works is: (Loy)
 
-## Video of Magnetometer 
-<dummy-link>
-
 The next step in the setup is the magnetometer. This is a sensor which detects the magnetic fields surrounding it, and after calibrating to the earth’s natural magnetic field this sensor can detect a magnetic abnormality, which in our case would be detecting a mine. The way the chip and code for this sensors works is: (Andrew) This sensor also holds the key to our interrupt. Our code has an interrupt which says if a magnet is detected, log the current GPS position and send it over Bluetooth. 
-(Demo Link)
-## Video of GPS
+
+## Video of GPS & Magnetometer
+
 <https://www.youtube.com/watch?v=LlDqKXOZDTs&feature=youtu.be>
 
 The GPS sensor we use is continuously collecting data. Every 2 seconds the chip collects a new packet of data from as many satellites as it can to gather as much positional information as it can to triangulate its position, and from this data it constantly updates a latitude and longitude variable after tests have been done to conclude that that new position is in fact valid. Once the magnometer triggers the interrupt, the GPS sends the latest valid Latitude and Longitude position to the ICU for Bluetooth transmission. The video attached below demonstrates its functionality. 
