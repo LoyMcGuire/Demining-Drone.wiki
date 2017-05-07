@@ -39,9 +39,9 @@ Our code is commented with specifics on how each method works, but this section 
 
 The drone in its current state is controlled by a transmitter. This means that a user controls the flight path of the drone, and whenever the drone’s magnetometer is triggered it saves that location and sends it to a BLE connected device. The first stage of this setup is the accelerometer and gyroscope that stabilize the drone. How this works is: (Loy)
 
-![Arduino Uno V3 Pinout](https://github.com/LoyMcGuire/Demining-Drone/blob/master/unov3pdf.pdf)
+![Arduino Uno V3 Pinout](https://github.com/LoyMcGuire/Demining-Drone/blob/master/unov3pdf.jpg)
 
-![Arduino Mega Pinout](https://github.com/LoyMcGuire/Demining-Drone/blob/master/megapdf.pdf)
+![Arduino Mega Pinout](https://github.com/LoyMcGuire/Demining-Drone/blob/master/megapdf.jpg)
 
 
 #### Video of Motor Control Test
