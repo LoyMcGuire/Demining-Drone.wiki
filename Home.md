@@ -7,31 +7,33 @@ This is the Wiki for our group’s ECE 387 group project. Our project was to dev
 ## Planning Stages
 During the initial planning phase there were many design aspects taken into consideration. Below are some of the decision matrices used as well as concept sketches for coming up with the final design. 
 
-Concept Sketch:
+#### Concept Sketch
 
 ![Design Figures](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Design%20Figures.jpg)
 
-Control Mechanism: 
+#### Control Mechanism
 
 ![Control Matrix](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Control%20Matrices.jpg)
 
-Number of Rotors:
+#### Number of Rotors
 
 ![Rotor Matrix](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Rotors%20Matrices.jpg)
 
-Mine Sensor:
+#### Mine Sensor
 
 ![Sensor Matrix](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Sensor%20Matrix.jpg)
 
-Timeline:
+#### Timeline
 
 ![Gantt Chart](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Gantt%20Chart.jpg)
 
 
 
 ## How it Works
-#### Motors and Orientation
+
 	Our code is commented with specifics on how each method works, but this section should help explain how all of this comes together into our finished product. We will briefly explain how each of our segments works and what it does for our drone. 
+
+#### Motors and Orientation
 
 #### Transmitter and Reciever
 
@@ -47,6 +49,7 @@ The drone in its current state is controlled by a transmitter. This means that a
 
 The next step in the setup is the magnetometer. This is a sensor which detects the magnetic fields surrounding it, and after calibrating to the earth’s natural magnetic field this sensor can detect a magnetic abnormality, which in our case would be detecting a mine. The way the chip and code for this sensors works is: (Andrew) This sensor also holds the key to our interrupt. Our code has an interrupt which says if a magnet is detected, log the current GPS position and send it over Bluetooth. 
 
+#### GPS Sensor
 The GPS sensor we use is continuously collecting data. Every 2 seconds the chip collects a new packet of data from as many satellites as it can to gather as much positional information as it can to triangulate its position, and from this data it constantly updates a latitude and longitude variable after tests have been done to conclude that that new position is in fact valid. Once the magnometer triggers the interrupt, the GPS sends the latest valid Latitude and Longitude position to the ICU for Bluetooth transmission. The video attached below demonstrates its functionality. 
 
 #### Video of GPS & Magnetometer
@@ -65,6 +68,7 @@ The last phase in our setup is the Blueototh. What this is doing is it takes in 
 
 
 #### Our Final Product
+
 	Our final product was just shy of reaching our fully autonomous goal, however given the time we had as well as the additional work required by the design competition the team is very pleased with our final product. We have a radio controlled drone which still can detect and store the location of a mine and transmit that data through Bluetooth. The next stages would be to further delve into the autonomous realm and adapt our radio control scheme into a fully autonomous control scheme and implement our search algorithm back into our code (Andrew) as the algorithm was a large part of our development which can only be utilized when the drone is autonomous. 
 
 
