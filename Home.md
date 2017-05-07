@@ -6,52 +6,19 @@ Planning Stages:
 During the initial planning phase there were many design aspects taken into consideration. Below are some of the decision matrices used as well as concept sketches for coming up with the final design. 
 
 Concept Sketch:
-![image](http://imgur.com/a/p1J1X)
-
-
-   
-
-
+![Design Figures](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Design%20Figures.jpg)
 
 Control Mechanism: 
-
-
-
-
-
-
-
-
-
-
-
+![Control Matrix](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Control%20Matrices.jpg)
 
 Number of Rotors:
-
-
-
-
-
-
+![Rotor Matrix](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Rotors%20Matrices.jpg)
 
 Mine Sensor:
-
-
-
-
-
-
-
+![Sensor Matrix](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Sensor%20Matrix.jpg)
 
 Timeline:
-
-
-
-
-
-
-
-
+![Gantt Chart](https://github.com/LoyMcGuire/Demining-Drone/blob/master/Gantt%20Chart.jpg)
 
 
 
