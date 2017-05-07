@@ -6,7 +6,7 @@ Planning Stages:
 During the initial planning phase there were many design aspects taken into consideration. Below are some of the decision matrices used as well as concept sketches for coming up with the final design. 
 
 Concept Sketch:
-![](http://imgur.com/a/p1J1X)
+![(http://imgur.com/a/p1J1X)]
 
 
    
