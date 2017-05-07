@@ -31,7 +31,7 @@ During the initial planning phase there were many design aspects taken into cons
 
 ## How it Works
 
-	Our code is commented with specifics on how each method works, but this section should help explain how all of this comes together into our finished product. We will briefly explain how each of our segments works and what it does for our drone. 
+Our code is commented with specifics on how each method works, but this section should help explain how all of this comes together into our finished product. We will briefly explain how each of our segments works and what it does for our drone. 
 
 #### Motors and Orientation
 
@@ -68,6 +68,6 @@ The last phase in our setup is the Blueototh. What this is doing is it takes in 
 
 #### Our Final Product
 
-	Our final product was just shy of reaching our fully autonomous goal, however given the time we had as well as the additional work required by the design competition the team is very pleased with our final product. We have a radio controlled drone which still can detect and store the location of a mine and transmit that data through Bluetooth. The next stages would be to further delve into the autonomous realm and adapt our radio control scheme into a fully autonomous control scheme and implement our search algorithm back into our code (Andrew) as the algorithm was a large part of our development which can only be utilized when the drone is autonomous. 
+Our final product was just shy of reaching our fully autonomous goal, however given the time we had as well as the additional work required by the design competition the team is very pleased with our final product. We have a radio controlled drone which still can detect and store the location of a mine and transmit that data through Bluetooth. The next stages would be to further delve into the autonomous realm and adapt our radio control scheme into a fully autonomous control scheme and implement our search algorithm back into our code (Andrew) as the algorithm was a large part of our development which can only be utilized when the drone is autonomous. 
 
 
