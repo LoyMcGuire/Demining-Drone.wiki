@@ -1,4 +1,4 @@
-Welcome to the Demining-Drone wiki!
+![Image]((http://imgur.com/a/p1J1X))Welcome to the Demining-Drone wiki!
 
 This is the Wiki for our group’s ECE 387 group project. Our project was to develop a drone that will be able to fly over a field and locate magnets dispersed above and below the surface. Magnets will represent landmines in the ground and will be located using a magnetometer. Once the location is found using the magnetometer, the GPS coordinates of the mine will be saved onto the drone’s local memory and sent to a connected Bluetooth device if such a device is connected. This drone was built in-house and at its core it is the amalgamation of 4 midterm projects, gyroscopic stabilization, GPS, Bluetooth, and a magnetometer. 
 
