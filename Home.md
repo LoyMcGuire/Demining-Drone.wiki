@@ -61,7 +61,6 @@ The GPS sensor we use is continuously collecting data. Every 2 seconds the chip 
 The last phase in our setup is the Blueototh. What this is doing is it takes in the Bluetooth coordinate given from the GPS, containing what should be the coordinates of a detected mine, and sending those coordinates to a Uart capable device using Bluetooth. (Jake)
 
 ## Video of Bluetooth Test
-<Dummy-Link>
 
 
 
