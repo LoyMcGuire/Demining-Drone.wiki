@@ -63,7 +63,8 @@ How it Works:
 
 The drone in its current state is controlled by a transmitter. This means that a user controls the flight path of the drone, and whenever the drone’s magnetometer is triggered it saves that location and sends it to a BLE connected device. The first stage of this setup is the accelerometer and gyroscope that stabilize the drone. How this works is: (Loy)
 
-
+## Video of Magnetometer 
+<dummy-link>
 
 The next step in the setup is the magnetometer. This is a sensor which detects the magnetic fields surrounding it, and after calibrating to the earth’s natural magnetic field this sensor can detect a magnetic abnormality, which in our case would be detecting a mine. The way the chip and code for this sensors works is: (Andrew) This sensor also holds the key to our interrupt. Our code has an interrupt which says if a magnet is detected, log the current GPS position and send it over Bluetooth. 
 (Demo Link)
@@ -72,6 +73,8 @@ The next step in the setup is the magnetometer. This is a sensor which detects t
 
 The GPS sensor we use is continuously collecting data. Every 2 seconds the chip collects a new packet of data from as many satellites as it can to gather as much positional information as it can to triangulate its position, and from this data it constantly updates a latitude and longitude variable after tests have been done to conclude that that new position is in fact valid. Once the magnometer triggers the interrupt, the GPS sends the latest valid Latitude and Longitude position to the ICU for Bluetooth transmission. The video attached below demonstrates its functionality. 
 
+## Video of Bluetooth Test
+<Dummy-Link>
 
 The last phase in our setup is the Blueototh. What this is doing is it takes in the Bluetooth coordinate given from the GPS, containing what should be the coordinates of a detected mine, and sending those coordinates to a Uart capable device using Bluetooth. (Jake)
 (Demo Link)
